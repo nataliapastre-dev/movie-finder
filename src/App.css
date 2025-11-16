@@ -8,38 +8,20 @@ body {
   margin: 0;
   padding: 0;
   text-align: center;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
-.container {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-}
-
-/* ---------- CONTEÚDO CENTRAL ---------- */
 .main-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  text-align: center;
+  width: 100%;
+  max-width: 1200px;
   padding: 2rem 1rem;
+  margin: 0 auto;
 }
 
-/* ---------- CABEÇALHO ---------- */
+/* ---------- TÍTULO ---------- */
 h1 {
-  font-weight: 700;
   font-size: 2.5rem;
+  font-weight: 700;
   margin-bottom: 0.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
 }
 
 .subtitle {
@@ -54,47 +36,68 @@ h1 {
   display: flex;
   justify-content: center;
   gap: 2rem;
-  flex-wrap: wrap;
 }
 
 .options label {
   font-weight: 600;
   cursor: pointer;
   color: #ccc;
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  transition: color 0.3s ease;
-}
-
-.options input[type="radio"] {
-  accent-color: #fff;
-  cursor: pointer;
+  transition: 0.3s ease;
 }
 
 .options label:hover {
   color: #fff;
 }
 
+.options input[type="radio"] {
+  accent-color: #ff4b2b;
+}
+
+/* ----------- FILTROS CENTRAIS (SELECT + SEARCH) ------------ */
+.filters-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+/* ---------- SELECT DE GÊNERO ---------- */
+.genre-select {
+  background: #1a1a1a;
+  color: #fff;
+  border: 1px solid #333;
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.genre-select:hover {
+  border-color: #ff4b2b;
+  transform: scale(1.03);
+  box-shadow: 0 0 12px rgba(255, 75, 43, 0.5);
+}
+
 /* ---------- SEARCH BAR ---------- */
 .search-bar {
   display: flex;
-  justify-content: center;
-  align-items: center;
   gap: 10px;
   width: 90%;
   max-width: 500px;
-  background: #1f1f1f;
-  padding: 10px 15px;
+  background: #1a1a1a;
+  padding: 12px 18px;
   border-radius: 50px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-  transition: all 0.3s ease;
-  margin-bottom: 2rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  transition: 0.3s ease;
 }
 
 .search-bar:hover {
   transform: scale(1.02);
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 14px rgba(255,255,255,0.15);
 }
 
 .search-bar input {
@@ -103,58 +106,57 @@ h1 {
   border: none;
   outline: none;
   color: #fff;
-  font-size: 1rem;
-  padding: 8px 12px;
-  transition: all 0.3s ease;
+  padding: 10px 12px;
+  border-radius: 20px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
 }
 
 .search-bar input::placeholder {
-  color: #aaa;
+  color: rgba(255,255,255,0.6);
+}
+
+.search-bar input:focus {
+  box-shadow: 0 0 8px rgba(255,65,108,0.5);
 }
 
 .search-bar button {
   background: linear-gradient(90deg, #ff416c, #ff4b2b);
   border: none;
   color: white;
-  padding: 8px 18px;
+  padding: 10px 20px;
   border-radius: 25px;
-  font-weight: bold;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: 0.3s ease;
 }
 
 .search-bar button:hover {
-  background: linear-gradient(90deg, #ff4b2b, #ff416c);
-  transform: scale(1.05);
+  transform: scale(1.08);
+  box-shadow: 0 0 12px rgba(255, 75, 43, 0.4);
 }
 
-/* ---------- GRADE DE FILMES ---------- */
+/* ---------- GRID DE FILMES ---------- */
 .movie-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.5rem;
-  margin-top: 1rem;
 }
 
-/* ---------- CARD DE FILME ---------- */
+/* ---------- CARD DO FILME ---------- */
 .movie-card {
-  background: #1f1f1f;
-  color: #fff;
+  background: #1a1a1a;
   border-radius: 16px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
   width: 250px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  transition: 0.3s ease;
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
 }
 
 .movie-card:hover {
   transform: scale(1.05);
-  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 20px rgba(255,255,255,0.1);
 }
 
 .movie-card img {
@@ -163,158 +165,122 @@ h1 {
   object-fit: cover;
 }
 
+/* ---------- INFO ---------- */
 .movie-info {
   padding: 1rem;
 }
 
-/* ---------- TEXTO DO CARD ---------- */
 .movie-info h3 {
   font-size: 1.1rem;
   margin-bottom: 0.3rem;
 }
 
-.movie-info .year {
+.year {
   color: #aaa;
-  font-size: 0.9rem;
-  margin-bottom: 0.6rem;
 }
 
-.movie-info .overview {
+/* ---------- CLASSIFICAÇÃO INDICATIVA ---------- */
+.age-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
   font-size: 0.85rem;
-  color: #ddd;
-  line-height: 1.4;
-  margin-bottom: 0.8rem;
-  text-align: justify;
+  font-weight: 700;
+  margin: 0.5rem 0;
+  color: #fff;
 }
 
-/* ---------- DIREÇÃO E ELENCO ---------- */
-.movie-info .director,
-.movie-info .cast {
+.age-L { background: #2ecc71; }
+.age-10 { background: #3498db; }
+.age-12 { background: #f1c40f; color: #000; }
+.age-14 { background: #e67e22; }
+.age-16 { background: #e74c3c; }
+.age-18 { background: #000; border: 2px solid #e74c3c; }
+.age-NA { background: #7f8c8d; }
+
+/* ---------- SINOPSE ---------- */
+.overview {
+  color: #ddd;
+  font-size: 0.85rem;
+  max-height: 80px;
+  overflow: hidden;
+  margin-bottom: 0.8rem;
+}
+
+/* ---------- ELENCO ---------- */
+.cast {
   font-size: 0.85rem;
   color: #bbb;
-  margin-bottom: 0.4rem;
-  line-height: 1.3;
 }
 
-.movie-info .director strong,
-.movie-info .cast strong {
-  color: #ff4b2b;
+/* ---------- STREAMINGS ---------- */
+.platforms {
+  margin: 1rem 0;
 }
 
-/* ---------- BOTÃO DE TRAILER ---------- */
+.platform-list {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.platform-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #ddd;
+}
+
+.platform-item img {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(255,255,255,0.2);
+}
+
+.no-platform {
+  color: #999;
+  font-size: 0.8rem;
+}
+
+/* ---------- TRAILER ---------- */
 .trailer-btn {
-  display: inline-block;
   background: linear-gradient(90deg, #ff416c, #ff4b2b);
-  color: #fff;
-  text-decoration: none;
-  font-weight: 600;
-  border-radius: 30px;
-  padding: 8px 16px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 10px rgba(255, 75, 43, 0.3);
   border: none;
+  padding: 8px 16px;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 25px;
   cursor: pointer;
+  margin-top: 0.5rem;
+  transition: 0.3s ease;
 }
 
 .trailer-btn:hover {
-  background: linear-gradient(90deg, #ff4b2b, #ff416c);
   transform: scale(1.05);
-  box-shadow: 0 0 12px rgba(255, 75, 43, 0.5);
+  box-shadow: 0 0 12px rgba(255,75,43,0.6);
 }
 
-.no-trailer {
-  color: #999;
-  font-size: 0.8rem;
-  margin-top: 0.5rem;
-}
-
-/* ---------- ESTADOS ---------- */
-.status {
-  font-size: 1.1rem;
-  color: #999;
-  margin-top: 2rem;
-}
-
-.error {
-  color: #ff5c5c;
-  font-weight: 700;
-}
-
-/* ---------- RODAPÉ ---------- */
-.footer {
-  margin-top: 3rem;
-  padding: 1.5rem 0;
+.trailer-container iframe {
   width: 100%;
-  text-align: center;
-  color: #aaa;
-  font-size: 0.95rem;
-  border-top: 1px solid #222;
-  background: transparent;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 0.4rem;
-  letter-spacing: 0.3px;
-}
-
-.footer p {
-  margin: 0;
-  text-align: center;
-}
-
-.footer .name {
-  font-weight: 600;
-  color: #fff;
-  transition: color 0.3s ease;
-}
-
-.footer .name:hover {
-  color: #ff4b2b;
-}
-
-.footer .heart {
-  color: #ff4b2b;
-  animation: pulse 1.5s infinite;
-}
-
-.footer .code {
-  color: #ff4b2b;
-  font-family: monospace;
-}
-
-@keyframes pulse {
-  0%, 100% { transform: scale(1); opacity: 0.9; }
-  50% { transform: scale(1.2); opacity: 1; }
+  height: 200px;
+  border: none;
+  margin-top: 1rem;
 }
 
 /* ---------- RESPONSIVO ---------- */
 @media (max-width: 600px) {
   h1 { font-size: 2rem; }
-
-  .movie-card {
-    width: 90%;
-  }
-
-  .movie-card img {
-    height: 420px;
-  }
+  .movie-card { width: 90%; }
 
   .search-bar {
     flex-direction: column;
-    gap: 10px;
-  }
-
-  .search-bar input {
-    width: 90%;
+    padding: 12px;
   }
 
   .search-bar button {
-    width: 50%;
-    margin: 0 auto;
-  }
-
-  .trailer-btn {
-    font-size: 0.9rem;
+    width: 60%;
   }
 }

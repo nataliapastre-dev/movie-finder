@@ -1,12 +1,8 @@
 import { useState } from "react";
 
 function SearchBar({ query, setQuery, onSearch }) {
-  const [focused, setFocused] = useState(false);
-
   const handleKeyDown = (e) => {
-    if (e.key === "Enter") {
-      onSearch();
-    }
+    if (e.key === "Enter") onSearch();
   };
 
   return (
@@ -17,11 +13,11 @@ function SearchBar({ query, setQuery, onSearch }) {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={handleKeyDown}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
-        className={focused ? "focused" : ""}
       />
-      <button onClick={onSearch}>Buscar</button>
+
+      <button onClick={onSearch}>
+        Buscar
+      </button>
     </div>
   );
 }

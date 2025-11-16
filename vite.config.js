@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Exporta a configuração do Vite
+// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()] // Ativa o plugin React (JSX, Fast Refresh, etc.)
+  plugins: [react()],
+  base: '/movie-finder/', // 🔗 nome exato do seu repositório no GitHub
 })
